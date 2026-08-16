@@ -1,57 +1,46 @@
 {{- define "main" }}
-<!-- Custom home template -->
+<!-- Custom home template: navigation hub -->
 
 {{- if (and site.Params.profileMode.enabled .IsHome) }}
 {{- partial "index_profile.html" . }}
 {{- else }} {{/* if not profileMode */}}
 
-{{- if .Content }}
-<div class="home-info">
-    <div class="entry-content">
-        {{ .Content }}
-    </div>
-</div>
+{{- if site.Params.homeInfoParams }}
+{{- partial "home_info.html" . }}
 {{- end }}
 
-<!-- Recent Projects Section -->
-<h3>Latest Projects</h3>
-<div class="recent-projects">
-    {{- range first 3 (where .Site.RegularPages "Section" "projects") }}
-    <article class="post-entry">
-        <header class="entry-header">
-            <h2>{{ .Title }}</h2>
-        </header>
-        <div class="entry-content">
-            <p>{{ .Description }}</p>
-        </div>
-        <footer class="entry-footer">
-            <span class="project-status status-{{ lower .Params.status }}">{{ .Params.status }}</span>
-            {{- if .Params.lastmod }}
-            · Updated {{ .Params.lastmod | time.Format "2006-01-02" }}
-            {{- end }}
-        </footer>
-        <a class="entry-link" href="{{ .Permalink }}"></a>
-    </article>
-    {{- end }}
-</div>
+{{- $panels := slice
+  (dict "page" (site.GetPage "/projects") "section" "projects")
+  (dict "page" (site.GetPage "/blog") "section" "blog")
+  (dict "page" (site.GetPage "/shards") "section" "shards")
+  (dict "page" (site.GetPage "/texts") "section" "texts")
+}}
 
-<!-- Recent Blog Posts Section -->
-<h3>Recent Writing</h3>
-<div class="recent-posts">
-    {{- range first 5 (where .Site.RegularPages "Section" "in" (slice "blog" "texts")) }}
-    <article class="post-entry">
-        <header class="entry-header">
-            <h2>{{ .Title }}</h2>
-        </header>
-        <div class="entry-content">
-            <p>{{ .Description }}</p>
-        </div>
-        <footer class="entry-footer">
-            {{- partial "post_meta.html" . -}}
-        </footer>
-        <a class="entry-link" href="{{ .Permalink }}"></a>
-    </article>
+<div class="home-panels">
+  {{- range $panels }}
+  {{- $sectionPage := .page }}
+  {{- $items := first 3 (where site.RegularPages "Section" .section) }}
+  <section class="home-panel">
+    <h3><a href="{{ $sectionPage.Permalink }}">{{ $sectionPage.Title }}</a></h3>
+    {{- with $sectionPage.Description }}
+    <p class="home-panel-description">{{ . }}</p>
     {{- end }}
+    {{- if $items }}
+    <ul class="home-panel-list">
+      {{- range $items }}
+      <li>
+        <a href="{{ .Permalink }}">
+          {{- if .Title }}{{ .Title }}{{ else }}{{ .Plain | truncate 150 }}{{ end -}}
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <p class="home-panel-empty">Nothing here yet.</p>
+    {{- end }}
+    <a class="home-panel-viewall" href="{{ $sectionPage.Permalink }}">View all &rarr;</a>
+  </section>
+  {{- end }}
 </div>
 
 {{- end }}{{/* end profileMode */}}

@@ -18,3 +18,60 @@ h3 {
     margin: 2rem 0 1rem 0;
     font-size: 1.5rem;
 }
+
+.home-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.home-panel {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+    padding: 1.25rem;
+}
+
+.home-panel h3 {
+    margin: 0 0 0.4rem 0;
+    font-size: 1.2rem;
+}
+
+.home-panel h3 a {
+    text-decoration: none;
+}
+
+.home-panel-description {
+    margin: 0 0 0.75rem 0;
+    color: var(--secondary);
+    font-size: 0.95rem;
+}
+
+.home-panel-list {
+    list-style: none;
+    margin: 0 0 0.75rem 0;
+    padding: 0;
+}
+
+.home-panel-list li {
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+}
+
+.home-panel-empty {
+    margin: 0 0 0.75rem 0;
+    color: var(--secondary);
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+.home-panel-viewall {
+    font-size: 0.9rem;
+}
+
+@media screen and (max-width: 768px) {
+    .home-panels {
+        grid-template-columns: 1fr;
+    }
+}
