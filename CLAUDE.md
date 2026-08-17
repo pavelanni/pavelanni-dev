@@ -48,6 +48,7 @@ When cloning this repository for the first time, follow these steps:
 - `hugo new content/blog/post-name/index.md` - Create new blog post
 - `hugo new content/projects/project-name/index.md` - Create new project page
 - `hugo new content/texts/text-name/index.md` - Create new text page
+- `hugo new content/shards/name/index.md` - Create new shard (note: no title needed, unlike other content types)
 
 ### Site Management
 - The site is deployed automatically via Cloudflare
@@ -57,11 +58,12 @@ When cloning this repository for the first time, follow these steps:
 ## Content Architecture
 
 ### Content Types
-The site has three main content sections:
+The site has four main content sections:
 
 1. **Blog** (`/content/blog/`) - Technical articles and stories
 2. **Projects** (`/content/projects/`) - Portfolio projects with detailed technical information
 3. **Texts** (`/content/texts/`) - Essays, thoughts, and longer-form content
+4. **Shards** (`/content/shards/`) - Short, title-less notes
 
 ### Content Structure
 - Each content item lives in its own directory with an `index.md` file
@@ -114,10 +116,9 @@ The site uses a customized PaperMod theme located in `/themes/PaperMod/`. Custom
 
 ### Custom Components
 
-#### Home Page (`/layouts/_index.html`)
-- Custom homepage layout showing recent projects and blog posts
-- Displays 3 latest projects with status indicators
-- Shows 5 most recent blog posts and texts
+#### Home Page (`/layouts/index.html`)
+- Custom homepage layout as a 2x2 navigation hub (Projects, Blog, Shards, Texts)
+- Each panel shows up to 3 recent items with a section description and a "View all" link
 
 #### Project Pages (`/layouts/projects/single.html`)
 - Special project metadata display including status, platforms, and technologies

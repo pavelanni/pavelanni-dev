@@ -30,7 +30,7 @@
       {{- range $items }}
       <li>
         <a href="{{ .Permalink }}">
-          {{- if .Title }}{{ .Title }}{{ else }}{{ .Plain | truncate 150 }}{{ end -}}
+          {{- if .Title }}{{ .Title }}{{ else }}{{ .Plain | htmlUnescape | truncate 150 }}{{ end -}}
         </a>
       </li>
       {{- end }}

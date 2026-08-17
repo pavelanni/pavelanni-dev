@@ -18,7 +18,7 @@
 {{- range $paginator.Pages }}
 <article class="post-entry">
   <div class="entry-content">
-    <p>{{ .Plain | truncate 150 }}</p>
+    <p>{{ .Plain | htmlUnescape | truncate 150 }}</p>
   </div>
   {{- if not (.Param "hideMeta") }}
   <footer class="entry-footer">

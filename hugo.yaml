@@ -11,7 +11,7 @@ params:
   author: Pavel Anni
   description: Pavel Anni's personal website
   keywords: [ Pavel Anni, Pavel, Anni, Pavel Anni's personal website, Pavel Anni's blog, Pavel Anni's portfolio ]
-  mainSections: [ "blog", "projects", "texts", "shards" ]
+  mainSections: [ "blog", "projects", "texts" ]
   social:
   - icon: github
     link: https://github.com/pavelanni
