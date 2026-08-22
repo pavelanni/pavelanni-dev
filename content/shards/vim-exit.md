@@ -1,0 +1,1 @@
+For those who wonder how to exit Vim. Thanks, The Museum of Modern Art.
