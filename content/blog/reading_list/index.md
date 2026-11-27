@@ -131,10 +131,11 @@ minor decisions and details, and here is my list.
    Claude so I could use the address `https://rhel01.internal/mcp` for my MCP server
    configuration.
 3. Claude Code had no trouble reaching the MCP server on my home network, but Claude Desktop
-   couldn't reach it. Claude suggested adding `mcp-remote` and we did it. It runs on my laptop
-   as a STDIO MCP server and talks to the HTTP MCP server on RHEL. Ideally, to make both
-   Claudes happy and also be able to access my reading list from the phone I should run the MCP
-   server (which is part of the bot) in the cloud – but this will come next.
+   couldn't use a custom `Authorization` header. Claude suggested adding `mcp-remote` and we
+   did it. It runs on my laptop as a STDIO MCP server and talks to the HTTP MCP server on RHEL.
+   Ideally, to make both Claudes happy and also be able to access my reading list from the
+   phone I should run the MCP server (which is part of the bot) in the cloud – but this will
+   come next.
 
 ## It works!
 
@@ -171,8 +172,8 @@ Yes, I know. All of this could be done using one of the popular personal assista
 OpenClaw, Dot, or Duet. But: I wanted _this specific functionality_ and not a full-featured
 agent with lots of knobs and levers that I have to learn first. Don't forget about the tokens a
 generic agent burns running all the time doing stuff I didn't ask it to do. My bot spends
-tokens only when I send it a link: one summary per article, and nothing in between. I'll share
-real numbers after a few weeks of use.
+tokens only when I send it a link: two short model calls per article, and nothing in between.
+I'll share real numbers after a few weeks of use.
 
 ## Try it yourself
 
