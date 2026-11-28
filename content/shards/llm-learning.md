@@ -1,1 +1,0 @@
-One of the best (and underrated) uses of LLM is learning something. It doesn't judge, it can answer your questions many times in a row, any time a day.

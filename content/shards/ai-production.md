@@ -1,1 +1,0 @@
-I should thank my friend Tony Kay for gently nudging me. I've just submitted a proposal to AI Engineer World's Fair where I want to talk about running AI agents in production.

@@ -1,1 +1,0 @@
-This is exactly what I discovered recently myself: documentation now is 10x more important because it's read not only by humans but by agents!
